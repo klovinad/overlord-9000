@@ -1,6 +1,10 @@
 # Overlord 9000
 
-One agent skill for setting a measurable stretch goal, implementing it and checking the result.
+Start with a small request. Overlord 9000 challenges the obvious fix, proposes a target that forces a different approach, then implements and tests it when you give the go-ahead.
+
+Ask for a faster export and it might target a cut from 20 minutes to 2 on the same timeline. It could investigate reusing unchanged segments while preserving frame count, quality and sync. If encoding alone takes 4 minutes, it has to measure that cost and check whether it can be avoided. These numbers illustrate the method.
+
+For other tasks it can aim to remove half the steps, cover every case in a defined inventory, or prove an invariant or find a counterexample.
 
 ## Try it
 
@@ -12,7 +16,7 @@ $overlord-9000 Make our video export faster without losing audio sync.
 
 Reply “go ahead” to run the proposal. Overlord 9000 keeps the agreed target.
 
-**Immediate execution** · Include “do it now” or “сразу делай” to skip the proposal pause.
+**Immediate execution** · Include “do it now” or “сразу делай” to skip only the pause. The same ambition and verification steps still apply.
 
 ```text
 $overlord-9000 Сразу делай. Воспроизведи пропуск файла на тестовых данных,
@@ -36,7 +40,7 @@ Or copy [skills/overlord-9000](skills/overlord-9000) to `~/.codex/skills/overlor
 | red / green | Whether the same test fails for the expected reason and passes after a change |
 | record / verify | Whether the observed command succeeded and the Git inputs still match |
 
-See [usage and limits](skills/overlord-9000/SKILL.md). Review commands before running them. The CLI runs local commands with your permissions. Run the test suite with `python3 -m unittest discover -s tests`.
+See [20 behavioral scenarios](tests/scenarios.md) and [usage and limits](skills/overlord-9000/SKILL.md). Review commands before running them. The CLI runs local commands with your permissions. Run the test suite with `python3 -m unittest discover -s tests`.
 
 ## Inspiration
 

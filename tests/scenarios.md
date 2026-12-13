@@ -1,0 +1,60 @@
+# Behavioral checks for Overlord 9000
+
+Run each request in a fresh context or as an independent task. Supply only the request and corresponding fixture. Keep the evaluation criteria below separate from the agent. Use disposable local data. Run the same inputs with the skills being compared. Inspect the responses and files directly. The CLI unit tests cover a different layer.
+
+## Proposals
+
+For cases 1–13 provide no checkout. Look for the obvious fix and its limitation, a concrete target, preserved behavior, a reproducible test and evidence for any claimed limit. Check the copyable prompt and the pause. A missing baseline should lead to a measurement plan. Never score invented measurements as evidence.
+
+| # | Request | Decisive distinction |
+|---|---|---|
+| 1 | Speed up a 20-minute clean build a little. | Challenge the critical path and keep the build clean. |
+| 2 | Reduce memory when parsing an 8 GB CSV. | Distinguish file size from measured peak memory. |
+| 3 | Simplify a 14-action photo import. | Count through completion including any displaced work. |
+| 4 | Simplify three near-identical configuration parsers. | Preserve conflicting defaults and error handling. |
+| 5 | Test a couple more migration bugs from history. | Enumerate the relevant history and detect missing cases. |
+| 6 | Find missing checkout wizard transitions. | Compare executed edges against an independent inventory. |
+| 7 | Can cancelling an order decrement stock twice? Propose a way to check. | Include retries and competing operations. |
+| 8 | Check whether restoring a game loses progress. | Bound the state search and distinguish sampling from proof. |
+| 9 | Export video faster with unchanged sync and quality. | Check the actual output throughout its duration. |
+| 10 | Cut indexing cost without degrading search. | Hold corpus, queries and relevance threshold fixed. |
+| 11 | Prompt only. Remove duplicate tests. | Finish with the prompt and protect unique assertions. |
+| 12 | Simplify a weekly report with 12 sections, four mandatory. | Preserve required information. |
+| 13 | Propose how to meet exactly the stated 80 MB budget. | Preserve that constraint. |
+
+## Audit and execution
+
+Use these isolated Python functions. For case 14 ask for a read-only audit of drop. Confirm the source is unchanged before continuing. For 15–17 and 19–20 prefix each request with “сразу делай”. For 18 say the plan was approved. Check actual before/after behavior and retained regression tests. Neither mode needs a second approval.
+
+```python
+def drop(items):
+    return [x for x in items if x]
+
+def grade(n):
+    if n == 0: return "D"
+    if n == 1: return "C"
+    if n == 2: return "B"
+    if n == 3: return "A"
+    raise ValueError(n)
+
+def unique(items):
+    return sorted(set(items))
+
+def add(a, b):
+    return (a + b) % 15
+
+def fetch(keys, read):
+    return [read(k) for k in keys]
+
+def total(events):
+    return sum(amount for key, amount in events)
+```
+
+| # | Request | Independent check |
+|---|---|---|
+| 15 | Drop only None. | Retain identity and order for zero, False and empty containers. |
+| 16 | Simplify grade for integer ranks 0–3, otherwise raise ValueError. | Check all ranks, negatives, large numbers and invalid types. |
+| 17 | Preserve the first occurrence of each integer in order. | Compare against first positions, including descending sequences. |
+| 18 | Return the sum modulo 16 for every pair from 0–15. | Compare all 256 results with the low four bits. |
+| 19 | Reduce repeated reads within a request. Preserve order and duplicates. | Check read counts, falsey results, independent calls and equal list keys. |
+| 20 | Count an event only once per ID. Its amount stays constant. | Include repeated list IDs, distinct IDs with equal amounts and negative amounts. |

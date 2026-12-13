@@ -1,0 +1,4 @@
+interface:
+  display_name: "Overlord 9000"
+  short_description: "Set a stretch goal and verify the result"
+  default_prompt: "Use $overlord-9000 to propose a measurable stretch goal and show how to verify it."

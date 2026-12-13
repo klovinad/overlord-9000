@@ -1,6 +1,6 @@
 ---
 name: overlord-9000
-description: "Overlord 9000. Push even a modest improvement request to a 10–100× goal, radical simplification, exhaustive coverage or proof, then implement and verify on approval or immediately with 'сразу делай' or 'do it now'. Use for explicit Overlord 9000 or megacooking requests, seeded stress replay, parallel candidate comparisons and cross-version regression proof."
+description: "Overlord 9000. Push even a modest improvement request to a 10–100× goal, radical simplification, exhaustive coverage or proof, then implement and verify when the user asks to proceed, including brief follow-ups to an Overlord proposal. Use for explicit Overlord 9000 or megacooking requests, seeded stress replay, parallel candidate comparisons and cross-version regression proof."
 ---
 
 # Overlord 9000
@@ -24,9 +24,13 @@ Inspect the relevant source, history, tests or measurements read-only. Give four
 
 ## 2. Carry the target into execution
 
-**Default** — after the four answers, write one fenced, copyable prompt in the user's voice. Include the baseline, ambitious target, invariant, exact checks and evidence required if the target is missed. Offer to execute in one line and stop. Prompt-only requests end with the block.
+Infer intent from the conversation, including the question the user is answering. No special wording is required. A brief reply, symbol or clear typo can approve the pending proposal. Apply it only to what the user is confirming. Respect corrections, negation and limits. An acknowledgment introducing a question can be conversational. Answer the question alone unless the user also clearly directs execution. If the reply could select materially different actions, clarify only the unresolved choice.
 
-**Immediate** (“сразу делай”, “do it now”) — compress the four answers into a short progress update and proceed in the same turn. Skip only the approval pause. **After approval**, use the agreed prompt directly without another rewrite or confirmation.
+**Approved proposal** — continue with the agreed target and any corrections immediately, without repeating the proposal or asking again.
+
+**Direct execution** — when the user already asks to go ahead with a new task, compress the four answers into a short progress update and proceed in the same turn. Skip only the pause.
+
+**Proposal** — otherwise, for a new stretch goal, give the four answers and one fenced, copyable prompt in the user's voice. Include the baseline, ambitious target, invariant, exact checks and evidence required if the target is missed. Offer to execute in one line and stop. Prompt-only requests end with the block.
 
 The goal changes no permissions. Preserve user work, scope, budget and host restrictions on delegation, external actions and destructive operations.
 

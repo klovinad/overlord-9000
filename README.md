@@ -14,9 +14,9 @@ For other tasks it can aim to remove half the steps, cover every case in a defin
 $overlord-9000 Make our video export faster without losing audio sync.
 ```
 
-Reply “go ahead” to run the proposal. Overlord 9000 keeps the agreed target.
+Approve the proposal in your own words. Even a short reply can be enough when the next action is clear.
 
-**Immediate execution** · Include “do it now” or “сразу делай” to skip only the pause. The same ambition and verification steps still apply.
+**Immediate execution** · Ask to proceed in the initial request to skip the pause. The same ambition and verification steps still apply.
 
 ```text
 $overlord-9000 Сразу делай. Воспроизведи пропуск файла на тестовых данных,

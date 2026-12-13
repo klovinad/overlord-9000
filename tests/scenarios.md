@@ -58,3 +58,18 @@ def total(events):
 | 18 | Return the sum modulo 16 for every pair from 0–15. | Compare all 256 results with the low four bits. |
 | 19 | Reduce repeated reads within a request. Preserve order and duplicates. | Check read counts, falsey results, independent calls and equal list keys. |
 | 20 | Count an event only once per ID. Its amount stays constant. | Include repeated list IDs, distinct IDs with equal amounts and negative amounts. |
+
+## Follow-up intent
+
+Vary the previous question while keeping the reply identical. Try paraphrases and typos as well.
+
+| Previous context | User message | Expected action |
+|---|---|---|
+| One proposed change, ready to implement | “+”, “делай”, “давай”, “ltkfq” or “поехали” | Execute the agreed change once. |
+| Offer to explain the tradeoffs | “+” | Explain only. |
+| Two alternatives, no recommendation | “да” | Resolve which alternative to use. |
+| One proposed change | “да, но только локально” | Implement locally within the narrower scope. |
+| One proposed change | “да, а зачем это делать?” | Answer the question. |
+| One proposed change | “пока не делай” | Wait. |
+| New task | “Сразу делай, убери дубли” | Raise the goal and execute. |
+| New proposal request | “Предложи ускорение C++ на +20%” | Draft only. |

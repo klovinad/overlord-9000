@@ -30,6 +30,7 @@ class Checks(unittest.TestCase):
                               capture_output=True, text=True)
         self.assertEqual(proc.returncode, 0 if ok else 1, proc.stdout + proc.stderr)
         self.assertIn("PASS" if ok else "FAIL:", proc.stdout + proc.stderr)
+        return proc
 
     def fix(self):
         self.app.write_text("def twice(n): return n+n\n")
@@ -48,6 +49,34 @@ class Checks(unittest.TestCase):
         self.fix()
         self.check("stress", "../fixed", "--replay", self.out, *cmd)
         self.check("stress", "../empty", "--replay", "../fixed", *cmd, ok=False)
+
+    def test_batch_budget(self):
+        self.test.write_text("import time, sys\ntime.sleep(5) if sys.argv[1]=='2' else None\n")
+        cmd = [*self.cmd[:-1], "{seed}"]
+        self.check("stress", self.out, "--count", "4", "--budget", "1", *cmd, ok=False)
+        self.assertEqual(json.loads(self.out.read_text()),
+                         {"runs": 2, "failures": [], "timeouts": [2], "unstarted": [3, 4]})
+        self.check("stress", "../single", "--count", "1", "--budget", "5", *cmd)
+        self.assertEqual(json.loads((self.root / "single").read_text())["unstarted"], [])
+
+    def test_replay_budget_and_timeout(self):
+        self.test.write_text("import time, sys\ntime.sleep(5) if sys.argv[1]=='7' else None\n")
+        cmd = [*self.cmd[:-1], "{seed}"]
+        seeds = self.root / "seeds"
+        seeds.write_text(json.dumps({"failures": [7, 4]}))
+        self.check("stress", self.out, "--replay", seeds, "--budget", "10",
+                   "--timeout", "1", *cmd, ok=False)
+        self.assertEqual(json.loads(self.out.read_text()),
+                         {"runs": 2, "failures": [], "timeouts": [7], "unstarted": []})
+        self.check("stress", "../limited", "--replay", seeds, "--budget", "1", *cmd, ok=False)
+        self.assertEqual(json.loads((self.root / "limited").read_text())["unstarted"], [4])
+
+    def test_invalid_budget(self):
+        for mode, value in [("stress", "0"), ("stress", "-1"), ("record", "10")]:
+            proc = self.check(mode, self.out, "--budget", value, "--expect", "matched",
+                              *self.cmd[:-1], "{seed}", ok=False)
+            self.assertIn("--budget", proc.stderr)
+            self.assertFalse(self.out.exists())
 
     def test_red_green(self):
         args = [self.out, "--test", "case.py", "--expect"]

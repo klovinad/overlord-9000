@@ -7,6 +7,7 @@ from pathlib import Path
 import stat
 import subprocess
 import sys
+import time
 
 
 def require(condition, message):
@@ -84,17 +85,28 @@ def stress(args, command):
         seeds = list(range(1, args.count + 1))
     require(isinstance(seeds, list) and 0 < len(seeds) <= 10000
             and all(type(n) is int and 1 <= n <= 10000 for n in seeds), "Invalid or empty seed list")
-    failed, timeouts = [], []
-    for seed in seeds:
+    failed, timeouts, unstarted = [], [], []
+    deadline = time.monotonic() + args.budget if args.budget else None
+    for index, seed in enumerate(seeds):
+        timeout = args.timeout
+        if deadline is not None:
+            timeout = min(timeout, deadline - time.monotonic())
+            if timeout <= 0:
+                unstarted = seeds[index:]
+                break
         try:
-            result = run([word.replace("{seed}", str(seed)) for word in command], args.timeout)
+            result = run([word.replace("{seed}", str(seed)) for word in command], timeout)
             if result.returncode:
                 failed.append(seed)
                 print(f"Seed {seed} failed ({result.returncode})", result.stdout[-500:])
         except subprocess.TimeoutExpired:
             timeouts.append(seed)
-    save(args.file, {"runs": len(seeds), "failures": failed, "timeouts": timeouts})
-    require(not timeouts and not failed, f"{len(failed)} failures, {len(timeouts)} timeouts")
+    report = {"runs": len(seeds) - len(unstarted), "failures": failed, "timeouts": timeouts}
+    if deadline is not None:
+        report["unstarted"] = unstarted
+    save(args.file, report)
+    require(not (timeouts or failed or unstarted),
+            f"{len(failed)} failures, {len(timeouts)} timeouts, {len(unstarted)} unstarted")
 
 
 def main(argv):
@@ -104,6 +116,8 @@ def main(argv):
     parser.add_argument("--test", type=Path)
     parser.add_argument("--expect")
     parser.add_argument("--timeout", type=int, default=30)
+    parser.add_argument("--budget", type=int, metavar="SECONDS",
+                        help="Total time available for a stress batch, including replay")
     source = parser.add_mutually_exclusive_group()
     source.add_argument("--count", type=int, default=10)
     source.add_argument("--replay", type=Path)
@@ -111,6 +125,8 @@ def main(argv):
     args = parser.parse_args(argv[:split])
     command = argv[split + 1:]
     mode = args.mode
+    if args.budget is not None:
+        require(mode == "stress" and args.budget > 0, "--budget needs positive seconds in stress mode")
     if mode in ("plan", "verify"):
         require(not command, "No command expected")
         data = json.loads(args.file.read_text())

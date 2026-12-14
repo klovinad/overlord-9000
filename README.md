@@ -23,6 +23,19 @@ $overlord-9000 Сразу делай. Воспроизведи пропуск ф
 исправь причину и проверь тот же сценарий до и после исправления.
 ```
 
+## Time and quality
+
+Tell Overlord how much time you have in your own words.
+
+| Request | How the work changes |
+| --- | --- |
+| “I need a fix in two minutes.” | Prioritize the smallest safe change and a decisive check. Flag anything still unverified. |
+| “You’ve got about 20 minutes.” | Get a working version early, then compare options and test likely failures. |
+| “Take your time and polish it.” | Explore alternatives, stress the result and review the final output again. |
+| “Make the export take two minutes.” | Treat two minutes as the export target. Choose effort based on the task. |
+
+The agent plans around the available time. Exact delivery times depend on the environment. For stress runs, `--budget 60` gives the whole batch a 60-second allowance while `--timeout 10` limits each individual command to ten seconds. An incomplete run exits unsuccessfully and lists unstarted seeds in the JSON report. Allow extra time for process startup, cleanup and reporting.
+
 ## Install in Codex
 
 ```sh

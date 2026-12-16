@@ -23,6 +23,10 @@ $overlord-9000 Сразу делай. Воспроизведи пропуск ф
 исправь причину и проверь тот же сценарий до и после исправления.
 ```
 
+## Playtesting
+
+“Sometimes my jump doesn’t register” can mean pressing just before landing or just after leaving a ledge. Overlord tests the two timings separately. For balance problems it compares normal play with repeated shortcuts under matching conditions. The [playtesting guide](skills/overlord-9000/references/playtesting.md) covers controls, navigation, sound, difficulty and rewards.
+
 ## Time and quality
 
 Tell Overlord how much time you have in your own words.

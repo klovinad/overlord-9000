@@ -1,11 +1,13 @@
 ---
 name: overlord-9000
-description: "Overlord 9000. Push even a modest improvement request to a 10–100× goal, radical simplification, exhaustive coverage or proof, then implement and verify when the user asks to proceed, including brief follow-ups to an Overlord proposal. Adapt effort to the user’s deadline, urgency and quality preference. Use for explicit Overlord 9000 or megacooking requests, seeded stress replay, parallel candidate comparisons and cross-version regression proof."
+description: "Overlord 9000. Push even a modest improvement request to a 10–100× goal, radical simplification, exhaustive coverage or proof, then implement and verify when the user asks to proceed, including brief follow-ups to an Overlord proposal. Adapt effort to the user’s deadline, urgency and quality preference. Use for explicit Overlord 9000 or megacooking requests, game feel diagnosis, dominant strategy playtests, seeded stress replay, parallel candidate comparisons and cross-version regression proof."
 ---
 
 # Overlord 9000
 
 Respond in the user's language. Use the task after the invocation or the latest clear task. If absent, ask what to improve. Questions and standalone audits stay read-only.
+
+For game feel, game balance or simulated playtests, read [playtesting](references/playtesting.md) before framing the goal. Turn the reported moment into a falsifiable test. Use only relevant examples. Skip this guide for ordinary software, game-related writing and media editing.
 
 ## Fit the work to the time available
 
